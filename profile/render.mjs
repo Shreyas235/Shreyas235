@@ -385,7 +385,7 @@ async function about(theme) {
   const h = top + items.length * rowH + 14;
   const plain = items.map((it) => it.parts.map((p) => p[0]).join('')).join('; ');
   const c = new Card({ id: 'about', w: 1280, h, theme, D: 12, label: 'About me: ' + plain });
-  titleBar(c, 'about', 'whoami');
+  titleBar(c, 'about', 'who am i');
   const ACC = {
     amber: ['#B45309', '#FBBF24'], blue: ['#1F5BC4', '#60A5FA'], purple: ['#6D28D9', '#A78BFA'],
     rose: ['#BE123C', '#FB7185'], green: ['#15803D', '#4ADE80'],
