@@ -1,1 +1,217 @@
-{"username":"Shreyas235","name":"SHREYAS","role":"Frontend developer who builds responsive React interfaces","location":"Mysuru, Karnataka, India","about":[{"message":"shipping a cleaner GitHub profile and a new frontend resume","date":"today"},{"message":"learning React hooks, React Router and Node.js basics","date":"this week"},{"message":"shipped BK's Team, a Firebase PWA with chat and push alerts","date":"last month"},{"message":"started as a freelance frontend developer at BK'S Tech Solutions","date":"Apr 2024"}],"stack":[{"slug":"html5","label":"HTML5"},{"slug":"css","label":"CSS3"},{"slug":"javascript","label":"JavaScript"},{"slug":"react","label":"React"},{"slug":"reactrouter","label":"Router"},{"slug":"mui","label":"MUI"},{"slug":"vite","label":"Vite"},{"slug":"nodedotjs","label":"Node.js"},{"slug":"firebase","label":"Firebase"},{"slug":"php","label":"PHP"},{"slug":"mysql","label":"MySQL"},{"slug":"git","label":"Git"},{"slug":"github","label":"GitHub"},{"slug":"figma","label":"Figma"},{"slug":"hostinger","label":"Hostinger"},{"slug":"claude","label":"Claude"}],"projects":[{"name":"Portfolio","url":"https://github.com/Shreyas235/Portfolio","description":"My animated portfolio built with Next.js, GSAP and Three.js.","language":"TypeScript","tags":["Next.js","GSAP","Three.js"]},{"name":"bks-team-showcase","url":"https://github.com/Shreyas235/bks-team-showcase","description":"Team management PWA with chat, push alerts and calendar sync.","language":"JavaScript","tags":["React","Firebase","PWA"]},{"name":"bks-site-showcase","url":"https://github.com/Shreyas235/bks-site-showcase","description":"Company website with an animated hero and a lead dashboard.","language":"JavaScript","tags":["React","MUI","PHP"]}],"links":[{"type":"linkedin","label":"LinkedIn","url":"https://www.linkedin.com/in/shreyas-kowndinya-r-89811528a"},{"type":"github","label":"GitHub","url":"https://github.com/Shreyas235"},{"type":"globe","label":"Portfolio","url":"https://shreyas.bkstechsolutions.com"}]}
+{
+  "username": "Shreyas235",
+  "name": "SHREYAS",
+  "role": "Frontend developer who builds responsive React interfaces",
+  "location": "Mysuru, Karnataka, India",
+  "about": [
+    {
+      "icon": "briefcase",
+      "color": "amber",
+      "parts": [
+        [
+          "Freelance ",
+          0
+        ],
+        [
+          "Frontend Developer",
+          1
+        ],
+        [
+          " @ BK'S Tech Solutions",
+          0
+        ]
+      ],
+      "tag": "Apr 2024 - now"
+    },
+    {
+      "icon": "cap",
+      "color": "blue",
+      "parts": [
+        [
+          "BSc ",
+          0
+        ],
+        [
+          "Computer Science",
+          1
+        ],
+        [
+          " graduate, NIE First Grade College",
+          0
+        ]
+      ],
+      "tag": "2025"
+    },
+    {
+      "icon": "code",
+      "color": "purple",
+      "parts": [
+        [
+          "Learning ",
+          0
+        ],
+        [
+          "React hooks, React Router and Node.js",
+          1
+        ]
+      ],
+      "tag": "now"
+    },
+    {
+      "icon": "bolt",
+      "color": "rose",
+      "parts": [
+        [
+          "Shipped ",
+          0
+        ],
+        [
+          "BK's Team",
+          1
+        ],
+        [
+          " (Firebase PWA) and the ",
+          0
+        ],
+        [
+          "BK'S company website",
+          1
+        ]
+      ],
+      "tag": "built"
+    },
+    {
+      "icon": "check",
+      "color": "green",
+      "parts": [
+        [
+          "Open to ",
+          0
+        ],
+        [
+          "frontend developer roles",
+          1
+        ]
+      ],
+      "tag": "Mysuru, KA"
+    }
+  ],
+  "stack": [
+    {
+      "slug": "html5",
+      "label": "HTML5"
+    },
+    {
+      "slug": "css",
+      "label": "CSS3"
+    },
+    {
+      "slug": "javascript",
+      "label": "JavaScript"
+    },
+    {
+      "slug": "react",
+      "label": "React"
+    },
+    {
+      "slug": "reactrouter",
+      "label": "Router"
+    },
+    {
+      "slug": "mui",
+      "label": "MUI"
+    },
+    {
+      "slug": "vite",
+      "label": "Vite"
+    },
+    {
+      "slug": "nodedotjs",
+      "label": "Node.js"
+    },
+    {
+      "slug": "firebase",
+      "label": "Firebase"
+    },
+    {
+      "slug": "php",
+      "label": "PHP"
+    },
+    {
+      "slug": "mysql",
+      "label": "MySQL"
+    },
+    {
+      "slug": "git",
+      "label": "Git"
+    },
+    {
+      "slug": "github",
+      "label": "GitHub"
+    },
+    {
+      "slug": "figma",
+      "label": "Figma"
+    },
+    {
+      "slug": "hostinger",
+      "label": "Hostinger"
+    },
+    {
+      "slug": "claude",
+      "label": "Claude"
+    }
+  ],
+  "projects": [
+    {
+      "name": "Portfolio",
+      "url": "https://github.com/Shreyas235/Portfolio",
+      "description": "My animated portfolio built with Next.js, GSAP and Three.js.",
+      "language": "TypeScript",
+      "tags": [
+        "Next.js",
+        "GSAP",
+        "Three.js"
+      ]
+    },
+    {
+      "name": "bks-team-showcase",
+      "url": "https://github.com/Shreyas235/bks-team-showcase",
+      "description": "Team management PWA with chat, push alerts and calendar sync.",
+      "language": "JavaScript",
+      "tags": [
+        "React",
+        "Firebase",
+        "PWA"
+      ]
+    },
+    {
+      "name": "bks-site-showcase",
+      "url": "https://github.com/Shreyas235/bks-site-showcase",
+      "description": "Company website with an animated hero and a lead dashboard.",
+      "language": "JavaScript",
+      "tags": [
+        "React",
+        "MUI",
+        "PHP"
+      ]
+    }
+  ],
+  "links": [
+    {
+      "type": "linkedin",
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/shreyas-kowndinya-r-89811528a"
+    },
+    {
+      "type": "github",
+      "label": "GitHub",
+      "url": "https://github.com/Shreyas235"
+    },
+    {
+      "type": "globe",
+      "label": "Portfolio",
+      "url": "https://shreyas.bkstechsolutions.com"
+    }
+  ]
+}
