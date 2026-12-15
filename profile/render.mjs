@@ -281,6 +281,7 @@ const GLYPHS = {
   4: '#...#|#...#|#...#|#####|....#|....#|....#', 5: '#####|#....|####.|....#|....#|#...#|.###.',
   6: '.###.|#....|#....|####.|#...#|#...#|.###.', 7: '#####|....#|...#.|..#..|.#...|.#...|.#...',
   8: '.###.|#...#|#...#|.###.|#...#|#...#|.###.', 9: '.###.|#...#|#...#|.####|....#|....#|.###.',
+  '<': '...#.|..#..|.#...|#....|.#...|..#..|...#.', '>': '.#...|..#..|...#.|....#|...#.|..#..|.#...', '/': '....#|....#|...#.|..#..|.#...|#....|#....',
   ' ': '.....|.....|.....|.....|.....|.....|.....', '-': '.....|.....|.....|#####|.....|.....|.....',
 };
 
@@ -289,24 +290,38 @@ const CARD_NAMES = ['header', 'about', 'stack', 'stats', 'languages', 'streak', 
 // =====================================================================
 // 1. HEADER 1280x420
 // =====================================================================
-async function header(theme, photo) {
+async function header(theme) {
   const c = new Card({ id: 'header', w: 1280, h: 420, theme, D: 13, label: `${config.username}: ${config.name}, ${config.role}, ${config.location}` });
   const sh = c.s7;
-  // photo grid
-  const N = photo.N, pitch = 8.5, px0 = 40, py0 = 40, size = 7.2;
+  // square art: rippling grid with a </> mark
+  const N = 40, pitch = 8.5, px0 = 40, py0 = 40, size = 7.2;
+  const mid = (N - 1) / 2;
+  const mark = new Set();
+  [...'</>'].forEach((ch, li) => {
+    GLYPHS[ch].split('|').forEach((row, ry) => [...row].forEach((v, rx) => {
+      if (v !== '#') return;
+      for (const [dx, dy] of [[0, 0], [1, 0], [0, 1], [1, 1]]) mark.add(`${3 + li * 12 + rx * 2 + dx},${13 + ry * 2 + dy}`);
+    }));
+  });
+  const rings = new Map();
+  for (let gx = 0; gx < N; gx++) {
+    for (let gy = 0; gy < N; gy++) {
+      const d = Math.hypot(gx - mid, gy - mid);
+      let fill = c.t.sq[0];
+      if (d <= 19.6) {
+        const t = 0.5 + 0.5 * Math.sin(d * 0.75);
+        fill = t > 0.7 ? sh[1] : t > 0.4 ? c.t.sq[1] : c.t.sq[0];
+        if (gx >= 1 && gx <= 38 && gy >= 11 && gy <= 28) fill = c.t.sq[0];
+      }
+      const ring = Math.round(d);
+      rings.set(ring, (rings.get(ring) ?? '') + c.rect(px0 + gx * pitch, py0 + gy * pitch, size, size, fill, { rx: 1.6 }));
+    }
+  }
+  [...rings.keys()].sort((p, q) => p - q).forEach((ring) => c.add(c.g('pop', 0.15 + ring * 0.07, rings.get(ring))));
   for (let gx = 0; gx < N; gx++) {
     let col = '';
-    for (let gy = 0; gy < N; gy++) {
-      const k = gy * N + gx;
-      let fill;
-      if (photo.bg[k]) fill = c.t.sq[0];
-      else {
-        const inten = theme === 'light' ? 1 - photo.t[k] : photo.t[k];
-        fill = sh[Math.round(inten * 6)];
-      }
-      col += c.rect(px0 + gx * pitch, py0 + gy * pitch, size, size, fill, { rx: 1.6 });
-    }
-    c.add(c.g('pop', 0.15 + gx * 0.045, col));
+    for (let gy = 0; gy < N; gy++) if (mark.has(`${gx},${gy}`)) col += c.rect(px0 + gx * pitch, py0 + gy * pitch, size, size, sh[6], { rx: 1.6 });
+    if (col) c.add(c.g('pop', 1.3 + gx * 0.03, col));
   }
   // name grid
   const name = config.name.toUpperCase().slice(0, 8);
@@ -640,10 +655,9 @@ async function footer(theme) {
 }
 
 // ---------- run ----------
-const photo = await photoGrid(40);
 let total = 0;
 for (const theme of ['light', 'dark']) {
-  total += await header(theme, photo);
+  total += await header(theme);
   total += await about(theme);
   total += await stack(theme);
   total += await stats(theme);
