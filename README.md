@@ -34,31 +34,43 @@
   <img src="profile/cards/projects-title-light.svg" alt="Projects" width="100%">
 </picture>
 
-<a href="https://github.com/Shreyas235/Portfolio"><picture>
+<a href="https://github.com/Shreyas235/Portfolio">
+<picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-0-dark.svg">
   <img src="profile/cards/project-0-light.svg" alt="Portfolio: My animated portfolio built with Next.js, GSAP and Three.js." width="49%">
-</picture></a>
-<a href="https://github.com/Shreyas235/bks-team-showcase"><picture>
+</picture>
+</a>
+<a href="https://github.com/Shreyas235/bks-team-showcase">
+<picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-1-dark.svg">
   <img src="profile/cards/project-1-light.svg" alt="bks-team-showcase: Team management PWA with chat, push alerts and calendar sync." width="49%">
-</picture></a>
-<a href="https://github.com/Shreyas235/bks-site-showcase"><picture>
+</picture>
+</a>
+<a href="https://github.com/Shreyas235/bks-site-showcase">
+<picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-2-dark.svg">
   <img src="profile/cards/project-2-light.svg" alt="bks-site-showcase: Company website with an animated hero and a lead dashboard." width="49%">
-</picture></a>
+</picture>
+</a>
 
-<a href="https://www.linkedin.com/in/shreyas-kowndinya-r-89811528a"><picture>
+<a href="https://www.linkedin.com/in/shreyas-kowndinya-r-89811528a">
+<picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-0-dark.svg">
   <img src="profile/cards/link-0-light.svg" alt="LinkedIn" width="23%">
-</picture></a>
-<a href="https://github.com/Shreyas235"><picture>
+</picture>
+</a>
+<a href="https://github.com/Shreyas235">
+<picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-1-dark.svg">
   <img src="profile/cards/link-1-light.svg" alt="GitHub" width="23%">
-</picture></a>
-<a href="https://shreyas.bkstechsolutions.com"><picture>
+</picture>
+</a>
+<a href="https://shreyas.bkstechsolutions.com">
+<picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-2-dark.svg">
   <img src="profile/cards/link-2-light.svg" alt="Portfolio" width="23%">
-</picture></a>
+</picture>
+</a>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/footer-dark.svg">
