@@ -377,39 +377,44 @@ async function header(theme) {
 }
 
 // =====================================================================
-// 2. ABOUT (git log --graph)
+// 2. ABOUT (icon bullets)
 // =====================================================================
 async function about(theme) {
   const items = config.about;
-  const rowH = 64, top = 110;
-  const h = top + items.length * rowH + 10;
-  const c = new Card({ id: 'about', w: 1280, h, theme, D: 12, label: 'About me as a git log: ' + items.map((i) => `${i.date}: ${i.message}`).join('; ') });
-  titleBar(c, 'about', 'git log --graph');
-  const bx = 64;
-  const y0 = top, y1 = top + (items.length - 1) * rowH;
-  const L = y1 - y0 + 4;
-  c.add(`<path class="draw" style="--L:${L};animation-delay:.3s" d="M${bx} ${y0 - 2}V${y1 + 2}" stroke="${c.t.sq[3]}" stroke-width="3" fill="none" stroke-dasharray="${L}" stroke-linecap="round"/>`);
+  const rowH = 66, top = 96;
+  const h = top + items.length * rowH + 14;
+  const plain = items.map((it) => it.parts.map((p) => p[0]).join('')).join('; ');
+  const c = new Card({ id: 'about', w: 1280, h, theme, D: 12, label: 'About me: ' + plain });
+  titleBar(c, 'about', 'whoami');
+  const ACC = {
+    amber: ['#B45309', '#FBBF24'], blue: ['#1F5BC4', '#60A5FA'], purple: ['#6D28D9', '#A78BFA'],
+    rose: ['#BE123C', '#FB7185'], green: ['#15803D', '#4ADE80'],
+  };
+  const GLYPH = {
+    briefcase: 'M3 8h18v12H3zM9 8V5h6v3M3 13h18',
+    cap: 'M2 9l10-5 10 5-10 5zM6 11.5V16c3 2.6 9 2.6 12 0v-4.5',
+    code: LINE_ICONS.code,
+    bolt: 'M13 2 4 14h7l-1 8 9-12h-7z',
+    check: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM8 12l3 3 5-6',
+  };
+  const tx = (x, y, s, o) => { c.text(x, y, s, o); return c.parts.pop(); };
   items.forEach((it, i) => {
-    const y = top + i * rowH;
-    const hash = crypto.createHash('sha1').update(it.message + it.date).digest('hex').slice(0, 7);
-    const d = 0.5 + i * 0.75;
-    let inner = `<circle cx="${bx}" cy="${y}" r="8" fill="${c.t.bg}" stroke="${i === 0 ? c.t.sq[4] : c.t.sq[3]}" stroke-width="3.5"/>`;
-    c.add(c.g('pop', d, inner));
-    let x = 104;
-    const fs1 = 19;
-    let row = '';
-    const pushText = (tx, o) => { c.parts.push(''); c.parts.pop(); const n = c.parts.length; c.text(tx.x, y + 6, tx.s, o); row += c.parts.pop(); };
-    pushText({ x, s: hash }, { size: fs1, weight: 700, fill: c.t.sq[3] });
-    x += textWidth(hash, fs1) + 14;
-    if (i === 0) {
-      const tag = '(HEAD -> main)';
-      pushText({ x, s: tag }, { size: fs1, weight: 700, fill: c.t.sq[2] === c.t.sq[3] ? c.t.sq[4] : theme === 'light' ? '#C2410C' : '#FDBA74' });
-      x += textWidth(tag, fs1) + 14;
+    const cy = top + i * rowH + rowH / 2 - 6;
+    const d = 0.4 + i * 0.7;
+    const col = (ACC[it.color] ?? ACC.blue)[theme === 'light' ? 0 : 1];
+    if (i > 0) c.add(`<line x1="40" x2="1240" y1="${f(top + i * rowH - 6)}" y2="${f(top + i * rowH - 6)}" stroke="${c.t.border}" stroke-width="1"/>`);
+    const bs = 44, bx = 40, by = cy - bs / 2;
+    let badge = c.rect(bx, by, bs, bs, mix(c.t.bg, col, theme === 'light' ? 0.12 : 0.18), { rx: 11, stroke: mix(c.t.bg, col, 0.4), sw: 1.5 });
+    badge += `<g transform="translate(${f(bx + 10)} ${f(by + 10)}) scale(${f(24 / 24)})"><path d="${GLYPH[it.icon] ?? GLYPH.code}" fill="none" stroke="${col}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+    c.add(c.g('pop', d, badge));
+    let x = 108, row = '';
+    const size = 20;
+    for (const [s, bold] of it.parts) {
+      row += tx(x, cy + 7, s, { extra: 'xml:space="preserve"', size, weight: bold ? 700 : 400, fill: bold ? c.t.text : c.t.sub === c.t.text ? c.t.text : (theme === 'light' ? '#2A3A5C' : '#C9D6EE') });
+      x += textWidth(s, size);
     }
-    pushText({ x, s: it.message }, { size: fs1 });
-    const endX = x + textWidth(it.message, fs1);
-    if (endX > 1130) warnings.push(`About line ${i + 1} is long and may touch the date.`);
-    pushText({ x: 1244, s: it.date }, { size: 16, fill: c.t.sub, anchor: 'end' });
+    if (x > 1000) warnings.push(`About line ${i + 1} is long and may touch the tag.`);
+    if (it.tag) row += tx(1240, cy + 6, it.tag, { size: 16, fill: c.t.sub, anchor: 'end' });
     c.add(c.g('slide', d + 0.15, row));
   });
   return c.finish();
@@ -680,13 +685,13 @@ ${pic(id, alt, width)}
 const readme = [
   `<div align="center">`,
   pic('header', `${config.username}: ${config.role}, ${config.location}`, '100%'),
-  pic('about', 'About me as a git log', '100%'),
+  pic('about', 'About me', '100%'),
   pic('stack', 'Tech stack', '100%'),
   pic('stats', 'GitHub stats as towers of blocks', '49%') + '\n' + pic('languages', 'Top languages as a 10 by 10 grid', '49%'),
   pic('streak', 'Contribution graph and streaks', '100%'),
   pic('projects-title', 'Projects', '100%'),
-  config.projects.map((p, i) => linked(p.url, `project-${i}`, `${p.name}: ${p.description}`, '49%')).join('\n'),
-  config.links.map((l, i) => linked(l.url, `link-${i}`, `${l.label}`, '23%')).join('\n'),
+  `<p align="center">\n` + config.projects.map((p, i) => linked(p.url, `project-${i}`, `${p.name}: ${p.description}`, '49%')).join('\n') + `\n</p>`,
+  `<p align="center">\n` + config.links.map((l, i) => linked(l.url, `link-${i}`, `${l.label}`, '23%')).join('\n') + `\n</p>`,
   pic('footer', 'git push origin main, everything up-to-date', '100%'),
   `</div>`,
   '',
