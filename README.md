@@ -7,7 +7,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg">
-  <img src="profile/cards/about-light.svg" alt="About me as a git log" width="100%">
+  <img src="profile/cards/about-light.svg" alt="About me" width="100%">
 </picture>
 
 <picture>
@@ -34,6 +34,7 @@
   <img src="profile/cards/projects-title-light.svg" alt="Projects" width="100%">
 </picture>
 
+<p align="center">
 <a href="https://github.com/Shreyas235/Portfolio">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-0-dark.svg">
@@ -52,7 +53,9 @@
   <img src="profile/cards/project-2-light.svg" alt="bks-site-showcase: Company website with an animated hero and a lead dashboard." width="49%">
 </picture>
 </a>
+</p>
 
+<p align="center">
 <a href="https://www.linkedin.com/in/shreyas-kowndinya-r-89811528a">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-0-dark.svg">
@@ -71,6 +74,7 @@
   <img src="profile/cards/link-2-light.svg" alt="Portfolio" width="23%">
 </picture>
 </a>
+</p>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/footer-dark.svg">
