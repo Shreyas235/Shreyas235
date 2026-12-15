@@ -19,7 +19,7 @@
 <rect x="51" y="30" width="11" height="11" rx="2.5" fill="#1F5BC4" />
 <rect x="66" y="30" width="11" height="11" rx="2.5" fill="#17325E" />
 <text x="94" y="41" font-size="18" font-weight="700" fill="#EAF0FB" text-anchor="start" >about</text>
-<text x="162" y="41" font-size="15" font-weight="400" fill="#8FA3C4" text-anchor="start" >whoami</text>
+<text x="162" y="41" font-size="15" font-weight="400" fill="#8FA3C4" text-anchor="start" >who am i</text>
 <g class="pop" style="animation-delay:0.4s"><rect x="40" y="101" width="44" height="44" rx="11" fill="#353021" stroke="#6a5622" stroke-width="1.5" /><g transform="translate(50 111) scale(1)"><path d="M3 8h18v12H3zM9 8V5h6v3M3 13h18" fill="none" stroke="#FBBF24" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></g></g>
 <g class="slide" style="animation-delay:0.55s"><text x="108" y="130" font-size="20" font-weight="400" fill="#C9D6EE" text-anchor="start" xml:space="preserve">Freelance </text><text x="228" y="130" font-size="20" font-weight="700" fill="#EAF0FB" text-anchor="start" xml:space="preserve">Frontend Developer</text><text x="444" y="130" font-size="20" font-weight="400" fill="#C9D6EE" text-anchor="start" xml:space="preserve"> @ BK'S Tech Solutions</text><text x="1240" y="129" font-size="16" font-weight="400" fill="#8FA3C4" text-anchor="end" >Apr 2024 - now</text></g>
 <line x1="40" x2="1240" y1="156" y2="156" stroke="#1B2A44" stroke-width="1"/>
