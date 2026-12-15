@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg">
-  <img src="profile/cards/header-light.svg" alt="Shreyas235: Frontend developer who builds responsive React interfaces, Mysuru, India" width="100%">
+  <img src="profile/cards/header-light.svg" alt="Shreyas235: Frontend developer who builds responsive React interfaces, Mysuru, Karnataka, India" width="100%">
 </picture>
 
 <picture>
@@ -45,10 +45,6 @@
 <a href="https://github.com/Shreyas235/bks-site-showcase"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-2-dark.svg">
   <img src="profile/cards/project-2-light.svg" alt="bks-site-showcase: Company website with an animated hero and a lead dashboard." width="49%">
-</picture></a>
-<a href="https://github.com/Shreyas235/backepacks"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-3-dark.svg">
-  <img src="profile/cards/project-3-light.svg" alt="backepacks: A backpack store website demo." width="49%">
 </picture></a>
 
 <a href="https://www.linkedin.com/in/shreyas-kowndinya-r-89811528a"><picture>
