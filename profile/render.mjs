@@ -674,7 +674,9 @@ const pic = (id, alt, width) => `<picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/${id}-dark.svg">
   <img src="profile/cards/${id}-light.svg" alt="${esc(alt)}" width="${width}">
 </picture>`;
-const linked = (url, id, alt, width) => `<a href="${esc(url)}">${pic(id, alt, width)}</a>`;
+const linked = (url, id, alt, width) => `<a href="${esc(url)}">
+${pic(id, alt, width)}
+</a>`;
 const readme = [
   `<div align="center">`,
   pic('header', `${config.username}: ${config.role}, ${config.location}`, '100%'),
